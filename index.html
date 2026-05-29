@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SISTEMA DE CAÍDA LIBRE</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════ LOADING SCREEN ════════════════════════════════════════ -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-ring"></div>
+      <div class="loader-ring loader-ring-2"></div>
+      <div class="loader-ring loader-ring-3"></div>
+      <div class="loader-icon">⬇</div>
+      <p class="loader-text">INICIALIZANDO SISTEMA...</p>
+      <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════ PARTICLES CANVAS ════════════════════════════════════════ -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ════════════════════════════════════════ WELCOME SCREEN ════════════════════════════════════════ -->
+  <section id="welcome-screen" class="screen active">
+    <nav class="top-bar">
+      <span class="top-bar-logo">⬇ CAÍDA LIBRE</span>
+      <div class="top-bar-right">
+        <span id="clock-display" class="clock">00:00:00</span>
+        <button class="sound-btn" id="sound-toggle" title="Sonido">🔇</button>
+      </div>
+    </nav>
+
+    <div class="welcome-center">
+      <!-- Gráfico decorativo animado -->
+      <div class="welcome-hero-graphic">
+        <div class="hero-arc"></div>
+        <div class="hero-arc"></div>
+        <div class="hero-trail"></div>
+        <div class="hero-ball"></div>
+      </div>
+      <div class="welcome-badge">FÍSICA I · INGENIERÍA EN SISTEMAS</div>
+      <h1 class="welcome-title">
+        <span>SISTEMA DE</span>
+        <span class="accent">CAÍDA LIBRE</span>
+      </h1>
+      <p class="welcome-sub">
+        Resolución automática de ejercicios con procedimiento matemático paso a paso.<br/>
+        Una herramienta científica avanzada para estudiantes universitarios.
+      </p>
+      <div class="welcome-stats">
+        <div class="stat"><span class="stat-val">6</span><span class="stat-lbl">Módulos</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-val">9.8</span><span class="stat-lbl">m/s² — g</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-val">∞</span><span class="stat-lbl">Cálculos</span></div>
+      </div>
+      <div class="welcome-btns">
+        <button class="btn-primary glow-btn" onclick="showScreen('manual-screen')">📖 Ver Manual</button>
+        <button class="btn-primary glow-btn main-enter" onclick="showScreen('main-screen')">🚀 Ingresar al Sistema</button>
+      </div>
+    </div>
+
+    <div class="welcome-formula-strip">
+      <span>t = √(2h/g)</span>
+      <span>vf = vi + gt</span>
+      <span>h = vit + ½gt²</span>
+      <span>vf² = vi² + 2gh</span>
+      <span>hmax = vi²/2g</span>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ MANUAL SCREEN ════════════════════════════════════════ -->
+  <section id="manual-screen" class="screen">
+    <nav class="top-bar">
+      <button class="back-btn" onclick="showScreen('welcome-screen')">← Volver</button>
+      <span class="top-bar-logo">📖 MANUAL DE USUARIO</span>
+      <span id="clock-manual" class="clock">00:00:00</span>
+    </nav>
+
+    <div class="content-wrap">
+      <h2 class="section-title">Guía Rápida del Sistema</h2>
+
+      <div class="manual-grid">
+        <div class="manual-card">
+          <div class="manual-icon">🌍</div>
+          <h3>¿Qué es la Caída Libre?</h3>
+          <p>Es el movimiento de un objeto bajo la influencia exclusiva de la gravedad, sin resistencia del aire. Todos los objetos caen con la misma aceleración independientemente de su masa.</p>
+        </div>
+
+        <div class="manual-card">
+          <div class="manual-icon">📐</div>
+          <h3>Fórmulas del Sistema</h3>
+          <div class="formula-list">
+            <div class="formula-row"><code>t = √(2h/g)</code><span>Tiempo de caída</span></div>
+            <div class="formula-row"><code>vf = vi + g·t</code><span>Velocidad final</span></div>
+            <div class="formula-row"><code>h = vi·t + ½·g·t²</code><span>Altura recorrida</span></div>
+            <div class="formula-row"><code>vf² = vi² + 2·g·h</code><span>Vel. con altura</span></div>
+            <div class="formula-row"><code>hmax = vi²/(2g)</code><span>Lanzamiento vertical</span></div>
+          </div>
+        </div>
+
+        <div class="manual-card">
+          <div class="manual-icon">🔤</div>
+          <h3>Variables</h3>
+          <div class="var-table">
+            <div class="var-row"><span class="var-sym">g</span><span>Aceleración gravitacional: <b>9.8 m/s²</b></span></div>
+            <div class="var-row"><span class="var-sym">h</span><span>Altura o distancia caída (metros)</span></div>
+            <div class="var-row"><span class="var-sym">t</span><span>Tiempo transcurrido (segundos)</span></div>
+            <div class="var-row"><span class="var-sym">vi</span><span>Velocidad inicial (m/s)</span></div>
+            <div class="var-row"><span class="var-sym">vf</span><span>Velocidad final (m/s)</span></div>
+          </div>
+        </div>
+
+        <div class="manual-card">
+          <div class="manual-icon">🖱️</div>
+          <h3>Cómo Usar el Sistema</h3>
+          <ol class="how-list">
+            <li>Selecciona un módulo de cálculo en el panel principal.</li>
+            <li>Ingresa los valores numéricos requeridos.</li>
+            <li>Presiona <b>Calcular</b> para obtener el resultado.</li>
+            <li>Revisa el procedimiento paso a paso mostrado.</li>
+            <li>Los resultados se guardan automáticamente en el historial.</li>
+          </ol>
+        </div>
+
+        <div class="manual-card">
+          <div class="manual-icon">⚠️</div>
+          <h3>Restricciones del Sistema</h3>
+          <ul class="restrict-list">
+            <li>Solo se aceptan valores numéricos positivos.</li>
+            <li>La altura no puede ser negativa.</li>
+            <li>El tiempo no puede ser cero o negativo.</li>
+            <li>El sistema asume g = 9.8 m/s² (constante).</li>
+            <li>No se considera resistencia del aire.</li>
+            <li>Los campos vacíos mostrarán error de validación.</li>
+          </ul>
+        </div>
+
+        <div class="manual-card">
+          <div class="manual-icon">💡</div>
+          <h3>Consejos</h3>
+          <ul class="restrict-list">
+            <li>Usa el historial para revisar cálculos anteriores.</li>
+            <li>La simulación visual muestra la trayectoria en tiempo real.</li>
+            <li>Exporta tus resultados a PDF para tu informe académico.</li>
+            <li>Modifica los datos del estudiante en la sección de perfil.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="manual-cta">
+        <button class="btn-primary glow-btn" onclick="showScreen('main-screen')">🚀 Ir al Sistema Principal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ MAIN SCREEN ════════════════════════════════════════ -->
+  <section id="main-screen" class="screen">
+    <nav class="top-bar">
+      <button class="back-btn" onclick="showScreen('welcome-screen')">← Inicio</button>
+      <span class="top-bar-logo">⬇ CAÍDA LIBRE · SISTEMA</span>
+      <div class="top-bar-right">
+        <span id="clock-main" class="clock">00:00:00</span>
+        <button class="sound-btn" id="sound-toggle-2" title="Sonido">🔇</button>
+      </div>
+    </nav>
+
+    <!-- Side Navigation -->
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="sidebar-section">MÓDULOS</div>
+        <button class="sidebar-btn active" data-panel="panel-tiempo" onclick="showPanel(this, 'panel-tiempo')">
+          <span class="sidebar-icon">⏱</span>Tiempo de Caída
+        </button>
+        <button class="sidebar-btn" data-panel="panel-vf" onclick="showPanel(this, 'panel-vf')">
+          <span class="sidebar-icon">⚡</span>Velocidad Final
+        </button>
+        <button class="sidebar-btn" data-panel="panel-altura" onclick="showPanel(this, 'panel-altura')">
+          <span class="sidebar-icon">📏</span>Altura Recorrida
+        </button>
+        <button class="sidebar-btn" data-panel="panel-vf-h" onclick="showPanel(this, 'panel-vf-h')">
+          <span class="sidebar-icon">🔢</span>Vel. con Altura
+        </button>
+        <button class="sidebar-btn" data-panel="panel-lanzamiento" onclick="showPanel(this, 'panel-lanzamiento')">
+          <span class="sidebar-icon">🚀</span>Lanzamiento Vert.
+        </button>
+        <button class="sidebar-btn" data-panel="panel-simulacion" onclick="showPanel(this, 'panel-simulacion')">
+          <span class="sidebar-icon">🎬</span>Simulación Visual
+        </button>
+        <div class="sidebar-section">REGISTRO</div>
+        <button class="sidebar-btn" data-panel="panel-historial" onclick="showPanel(this, 'panel-historial')">
+          <span class="sidebar-icon">📋</span>Historial
+        </button>
+        <div class="sidebar-section">INFO</div>
+        <button class="sidebar-btn" data-panel="panel-estudiante" onclick="showPanel(this, 'panel-estudiante')">
+          <span class="sidebar-icon">🎓</span>Estudiante
+        </button>
+        <button class="sidebar-btn" data-panel="panel-acerca" onclick="showPanel(this, 'panel-acerca')">
+          <span class="sidebar-icon">ℹ</span>Acerca del Proyecto
+        </button>
+      </aside>
+
+      <main class="main-content">
+
+        <!-- ─── PANEL: TIEMPO ─── -->
+        <div class="panel active" id="panel-tiempo">
+          <div class="panel-header">
+            <span class="panel-icon">⏱</span>
+            <div>
+              <h2>Calcular Tiempo de Caída</h2>
+              <p>Determina el tiempo que tarda un objeto en caer desde una altura dada (vi = 0)</p>
+            </div>
+          </div>
+          <div class="calc-layout">
+            <div class="calc-inputs">
+              <div class="form-group">
+                <label>Altura (h) en metros</label>
+                <input type="number" id="t-h" placeholder="Ej: 80" min="0" step="any" />
+              </div>
+              <div class="form-group g-note">
+                <label>Gravedad (g)</label>
+                <input type="number" value="9.8" id="t-g" step="any" />
+              </div>
+              <div class="calc-actions">
+                <button class="btn-calc" onclick="calcTiempo()">Calcular ⏱</button>
+                <button class="btn-clear" onclick="clearPanel('tiempo')">Limpiar</button>
+              </div>
+            </div>
+            <div class="calc-result" id="result-tiempo"></div>
+          </div>
+        </div>
+
+        <!-- ─── PANEL: VELOCIDAD FINAL ─── -->
+        <div class="panel" id="panel-vf">
+          <div class="panel-header">
+            <span class="panel-icon">⚡</span>
+            <div>
+              <h2>Calcular Velocidad Final</h2>
+              <p>Obtiene la velocidad de un objeto en caída usando: vf = vi + g·t</p>
+            </div>
+          </div>
+          <div class="calc-layout">
+            <div class="calc-inputs">
+              <div class="form-group">
+                <label>Velocidad inicial (vi) m/s</label>
+                <input type="number" id="vf-vi" placeholder="Ej: 0" step="any" />
+              </div>
+              <div class="form-group">
+                <label>Tiempo (t) en segundos</label>
+                <input type="number" id="vf-t" placeholder="Ej: 5" min="0" step="any" />
+              </div>
+              <div class="form-group g-note">
+                <label>Gravedad (g)</label>
+                <input type="number" value="9.8" id="vf-g" step="any" />
+              </div>
+              <div class="calc-actions">
+                <button class="btn-calc" onclick="calcVF()">Calcular ⚡</button>
+                <button class="btn-clear" onclick="clearPanel('vf')">Limpiar</button>
+              </div>
+            </div>
+            <div class="calc-result" id="result-vf"></div>
+          </div>
+        </div>
+
+        <!-- ─── PANEL: ALTURA ─── -->
+        <div class="panel" id="panel-altura">
+          <div class="panel-header">
+            <span class="panel-icon">📏</span>
+            <div>
+              <h2>Calcular Altura Recorrida</h2>
+              <p>Calcula la distancia caída usando: h = vi·t + ½·g·t²</p>
+            </div>
+          </div>
+          <div class="calc-layout">
+            <div class="calc-inputs">
+              <div class="form-group">
+                <label>Velocidad inicial (vi) m/s</label>
+                <input type="number" id="h-vi" placeholder="Ej: 0" step="any" />
+              </div>
+              <div class="form-group">
+                <label>Tiempo (t) en segundos</label>
+                <input type="number" id="h-t" placeholder="Ej: 3" min="0" step="any" />
+              </div>
+              <div class="form-group g-note">
+                <label>Gravedad (g)</label>
+                <input type="number" value="9.8" id="h-g" step="any" />
+              </div>
+              <div class="calc-actions">
+                <button class="btn-calc" onclick="calcAltura()">Calcular 📏</button>
+                <button class="btn-clear" onclick="clearPanel('altura')">Limpiar</button>
+              </div>
+            </div>
+            <div class="calc-result" id="result-altura"></div>
+          </div>
+        </div>
+
+        <!-- ─── PANEL: VF CON ALTURA ─── -->
+        <div class="panel" id="panel-vf-h">
+          <div class="panel-header">
+            <span class="panel-icon">🔢</span>
+            <div>
+              <h2>Velocidad usando Altura</h2>
+              <p>Calcula vf sin tiempo usando: vf² = vi² + 2·g·h</p>
+            </div>
+          </div>
+          <div class="calc-layout">
+            <div class="calc-inputs">
+              <div class="form-group">
+                <label>Velocidad inicial (vi) m/s</label>
+                <input type="number" id="vfh-vi" placeholder="Ej: 0" step="any" />
+              </div>
+              <div class="form-group">
+                <label>Altura (h) en metros</label>
+                <input type="number" id="vfh-h" placeholder="Ej: 45" min="0" step="any" />
+              </div>
+              <div class="form-group g-note">
+                <label>Gravedad (g)</label>
+                <input type="number" value="9.8" id="vfh-g" step="any" />
+              </div>
+              <div class="calc-actions">
+                <button class="btn-calc" onclick="calcVFH()">Calcular 🔢</button>
+                <button class="btn-clear" onclick="clearPanel('vfh')">Limpiar</button>
+              </div>
+            </div>
+            <div class="calc-result" id="result-vfh"></div>
+          </div>
+        </div>
+
+        <!-- ─── PANEL: LANZAMIENTO VERTICAL ─── -->
+        <div class="panel" id="panel-lanzamiento">
+          <div class="panel-header">
+            <span class="panel-icon">🚀</span>
+            <div>
+              <h2>Lanzamiento Vertical</h2>
+              <p>Objeto lanzado hacia arriba: altura máxima, tiempo de subida y tiempo total</p>
+            </div>
+          </div>
+          <div class="calc-layout">
+            <div class="calc-inputs">
+              <div class="form-group">
+                <label>Velocidad inicial (vi) m/s</label>
+                <input type="number" id="lv-vi" placeholder="Ej: 20" min="0" step="any" />
+              </div>
+              <div class="form-group g-note">
+                <label>Gravedad (g)</label>
+                <input type="number" value="9.8" id="lv-g" step="any" />
+              </div>
+              <div class="calc-actions">
+                <button class="btn-calc" onclick="calcLanzamiento()">Calcular 🚀</button>
+                <button class="btn-clear" onclick="clearPanel('lv')">Limpiar</button>
+              </div>
+            </div>
+            <div class="calc-result" id="result-lv"></div>
+          </div>
+        </div>
+
+        <!-- ─── PANEL: SIMULACIÓN ─── -->
+        <div class="panel" id="panel-simulacion">
+          <div class="panel-header">
+            <span class="panel-icon">🎬</span>
+            <div>
+              <h2>Simulación Visual</h2>
+              <p>Visualiza la trayectoria de caída libre en tiempo real</p>
+            </div>
+          </div>
+          <div class="sim-layout">
+            <div class="sim-controls">
+              <div class="form-group">
+                <label>Altura de caída (h) metros</label>
+                <input type="number" id="sim-h" placeholder="Ej: 50" min="1" step="any" />
+              </div>
+              <div class="form-group">
+                <label>Velocidad inicial (vi) m/s</label>
+                <input type="number" id="sim-vi" placeholder="Ej: 0" step="any" />
+              </div>
+              <div class="sim-actions">
+                <button class="btn-calc" onclick="startSim()">▶ Iniciar</button>
+                <button class="btn-clear" onclick="resetSim()">⏹ Reiniciar</button>
+              </div>
+              <div class="sim-data" id="sim-data">
+                <div class="sim-stat"><span>Tiempo:</span><span id="sd-t">0.00 s</span></div>
+                <div class="sim-stat"><span>Altura:</span><span id="sd-h">0.00 m</span></div>
+                <div class="sim-stat"><span>Velocidad:</span><span id="sd-v">0.00 m/s</span></div>
+              </div>
+            </div>
+            <div class="sim-canvas-wrap">
+              <canvas id="sim-canvas" width="320" height="480"></canvas>
+              <div class="sim-label-top">h = <span id="sl-h">—</span> m</div>
+              <div class="sim-label-bot">Suelo</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PANEL: HISTORIAL ─── -->
+        <div class="panel" id="panel-historial">
+          <div class="panel-header">
+            <span class="panel-icon">📋</span>
+            <div>
+              <h2>Historial de Cálculos</h2>
+              <p>Registro automático de todos los ejercicios realizados</p>
+            </div>
+          </div>
+          <div class="hist-actions">
+            <button class="btn-clear" onclick="clearHistory()">🗑 Limpiar Historial</button>
+            <button class="btn-calc" onclick="exportPDF()">📄 Exportar PDF</button>
+          </div>
+          <div id="historial-list" class="historial-list">
+            <div class="hist-empty">No hay cálculos en el historial aún.</div>
+          </div>
+        </div>
+
+        <!-- ─── PANEL: ESTUDIANTE ─── -->
+        <div class="panel" id="panel-estudiante">
+          <div class="panel-header">
+            <span class="panel-icon">🎓</span>
+            <div>
+              <h2>Información del Estudiante</h2>
+              <p>Credencial universitaria del proyecto</p>
+            </div>
+          </div>
+          <div class="student-layout">
+            <div class="student-card">
+              <div class="student-card-top">
+                <div class="student-avatar">
+                  <div class="avatar-ring"></div>
+                  <span class="avatar-icon">A</span>
+                </div>
+                <div class="student-badge-row">
+                  <span class="student-badge">INGENIERÍA EN SISTEMAS</span>
+                </div>
+              </div>
+              <div class="student-fields">
+                <div class="student-field">
+                  <label>Nombre</label>
+                  <input type="text" id="st-nombre" value="Angel Molina" />
+                </div>
+                <div class="student-field">
+                  <label>Carrera</label>
+                  <input type="text" id="st-carrera" value="Ingeniería en Sistemas" />
+                </div>
+                <div class="student-field">
+                  <label>Curso</label>
+                  <input type="text" id="st-curso" value="Física 1" />
+                </div>
+                <div class="student-field">
+                  <label>Universidad</label>
+                  <input type="text" id="st-uni" value="Mariano Gálvez" />
+                </div>
+                <div class="student-field">
+                  <label>Sección</label>
+                  <input type="text" id="st-seccion" value="Sección A" />
+                </div>
+                <div class="student-field">
+                  <label>Carnet</label>
+                  <input type="text" id="st-carnet" value="5990-25-9309" />
+                </div>
+                <div class="student-field">
+                  <label>Fecha</label>
+                  <input type="text" id="st-fecha" readonly />
+                </div>
+                <div class="student-field">
+                  <label>Proyecto</label>
+                  <input type="text" id="st-proyecto" value="Programa de Caída Libre" readonly />
+                </div>
+              </div>
+              <button class="btn-calc" onclick="saveStudent()" style="margin-top:1rem">💾 Guardar</button>
+            </div>
+            <div class="student-preview" id="student-preview">
+              <div class="preview-bg-glow"></div>
+              <div class="preview-title">CREDENCIAL DE PROYECTO</div>
+              <div class="preview-avatar">A</div>
+              <div class="preview-name" id="pv-nombre">Angel Molina</div>
+              <div class="preview-carnet-row">
+                <span class="preview-carnet-badge" id="pv-seccion">Sección A</span>
+                <span class="preview-carnet-badge" id="pv-carnet">5990-25-9309</span>
+              </div>
+              <div class="preview-items">
+                <div><span>Carrera:</span><span id="pv-carrera">Ingeniería en Sistemas</span></div>
+                <div><span>Curso:</span><span id="pv-curso">Física 1</span></div>
+                <div><span>Universidad:</span><span id="pv-uni">Mariano Gálvez</span></div>
+                <div><span>Fecha:</span><span id="pv-fecha">—</span></div>
+                <div><span>Proyecto:</span><span id="pv-proyecto">Programa de Caída Libre</span></div>
+              </div>
+              <div class="preview-seal">⬇ CAÍDA LIBRE · FÍSICA I · 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PANEL: ACERCA DEL PROYECTO ─── -->
+        <div class="panel" id="panel-acerca">
+          <div class="panel-header">
+            <span class="panel-icon">ℹ</span>
+            <div>
+              <h2>Acerca del Proyecto</h2>
+              <p>Sistema Inteligente de Cálculos de Caída Libre</p>
+            </div>
+          </div>
+          <div class="about-grid">
+            <div class="about-card">
+              <h3>🎯 Objetivo</h3>
+              <p>Proporcionar una herramienta educativa avanzada para resolver ejercicios de caída libre con procedimiento matemático detallado, orientada a estudiantes de Física 1 en Ingeniería.</p>
+            </div>
+            <div class="about-card">
+              <h3>🛠 Tecnologías</h3>
+              <ul>
+                <li>HTML5 semántico</li>
+                <li>CSS3 moderno (Grid, Flexbox, variables, animaciones)</li>
+                <li>JavaScript puro (ES6+)</li>
+                <li>Canvas API para simulación</li>
+                <li>Web API para generación de PDF</li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <h3>📦 Módulos</h3>
+              <ul>
+                <li>⏱ Cálculo de tiempo de caída</li>
+                <li>⚡ Velocidad final por tiempo</li>
+                <li>📏 Altura recorrida</li>
+                <li>🔢 Velocidad por altura</li>
+                <li>🚀 Lanzamiento vertical</li>
+                <li>🎬 Simulación visual animada</li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <h3>🔧 Cómo Ejecutar</h3>
+              <ol>
+                <li>Descarga los 3 archivos: <code>index.html</code>, <code>style.css</code>, <code>script.js</code></li>
+                <li>Colócalos en la misma carpeta</li>
+                <li>Abre <code>index.html</code> en cualquier navegador moderno</li>
+                <li>No requiere internet ni instalación</li>
+              </ol>
+            </div>
+            <div class="about-card">
+              <h3>✏️ Modificar Estudiante</h3>
+              <p>Ve al módulo <b>Estudiante</b> en el menú lateral. Edita los campos y presiona <b>Guardar</b>. La credencial se actualiza automáticamente.</p>
+            </div>
+          </div>
+          <div class="about-footer">
+            <p>Versión 1.0 · 2026 · Proyecto Universitario · Física 1</p>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </section>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
